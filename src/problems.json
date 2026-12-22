@@ -1,0 +1,522 @@
+[
+  {
+    "id": "greet",
+    "title": "Greet the guest",
+    "topic": "Basics",
+    "level": 1,
+    "prompt": "Return a greeting for `name`, such as `Hello, Ana!`. If the name is empty, greet a `stranger` instead.",
+    "starter": "def greet(name):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "greet('Ana')",
+        "expected": "'Hello, Ana!'"
+      },
+      {
+        "call": "greet('Bo')",
+        "expected": "'Hello, Bo!'"
+      },
+      {
+        "call": "greet('')",
+        "expected": "'Hello, stranger!'"
+      }
+    ],
+    "hint": "An empty string counts as false, so `if name:` tells you whether there is one.",
+    "solution": "def greet(name):\n    if not name:\n        name = 'stranger'\n    return f'Hello, {name}!'\n"
+  },
+  {
+    "id": "umbrella",
+    "title": "Pack an umbrella",
+    "topic": "Basics",
+    "level": 1,
+    "prompt": "`raining` is `True` when it’s raining now. `chance` is the chance of rain later, from 0 to 100. Return `True` if it’s raining, or if the chance is 60 or more.",
+    "starter": "def pack_umbrella(raining, chance):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "pack_umbrella(True, 0)",
+        "expected": "True"
+      },
+      {
+        "call": "pack_umbrella(False, 60)",
+        "expected": "True"
+      },
+      {
+        "call": "pack_umbrella(False, 59)",
+        "expected": "False"
+      },
+      {
+        "call": "pack_umbrella(True, 90)",
+        "expected": "True"
+      }
+    ],
+    "hint": "Join the two conditions with `or`. The comparison is already True or False, so you can return it directly.",
+    "solution": "def pack_umbrella(raining, chance):\n    return raining or chance >= 60\n"
+  },
+  {
+    "id": "split-bill",
+    "title": "Split the bill",
+    "topic": "Basics",
+    "level": 1,
+    "prompt": "Friends share a bill of `cents`, and everyone pays the same whole number of cents. Return a pair: what each person pays, then how many cents are left over.",
+    "starter": "def split_bill(cents, people):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "split_bill(1000, 4)",
+        "expected": "(250, 0)"
+      },
+      {
+        "call": "split_bill(1000, 3)",
+        "expected": "(333, 1)"
+      },
+      {
+        "call": "split_bill(5, 8)",
+        "expected": "(0, 5)"
+      }
+    ],
+    "hint": "`//` divides and drops the remainder. `%` gives you only the remainder.",
+    "solution": "def split_bill(cents, people):\n    return cents // people, cents % people\n"
+  },
+  {
+    "id": "leap-year",
+    "title": "Leap year",
+    "topic": "Basics",
+    "level": 2,
+    "prompt": "Return `True` if `year` is a leap year. Years that divide by 4 are leap years, except for those that divide by 100. Years that divide by 400 are leap years anyway.",
+    "starter": "def is_leap_year(year):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "is_leap_year(2024)",
+        "expected": "True"
+      },
+      {
+        "call": "is_leap_year(2026)",
+        "expected": "False"
+      },
+      {
+        "call": "is_leap_year(1900)",
+        "expected": "False"
+      },
+      {
+        "call": "is_leap_year(2000)",
+        "expected": "True"
+      }
+    ],
+    "hint": "`year % 4 == 0` is True when the year divides by 4. Check the rarest rule, 400, first.",
+    "solution": "def is_leap_year(year):\n    if year % 400 == 0:\n        return True\n    return year % 4 == 0 and year % 100 != 0\n"
+  },
+  {
+    "id": "vowels",
+    "title": "Count the vowels",
+    "topic": "Strings",
+    "level": 1,
+    "prompt": "Return how many letters in `text` are vowels: a, e, i, o or u. Capital letters count too.",
+    "starter": "def count_vowels(text):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "count_vowels('banana')",
+        "expected": "3"
+      },
+      {
+        "call": "count_vowels('Olive OIL')",
+        "expected": "5"
+      },
+      {
+        "call": "count_vowels('rhythm')",
+        "expected": "0"
+      },
+      {
+        "call": "count_vowels('')",
+        "expected": "0"
+      }
+    ],
+    "hint": "Make the text lowercase once, then check each letter with `in 'aeiou'`.",
+    "solution": "def count_vowels(text):\n    return sum(letter in 'aeiou' for letter in text.lower())\n"
+  },
+  {
+    "id": "initials",
+    "title": "Initials",
+    "topic": "Strings",
+    "level": 1,
+    "prompt": "Return the initials of `name` in capital letters, with nothing between them.",
+    "starter": "def initials(name):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "initials('ada lovelace')",
+        "expected": "'AL'"
+      },
+      {
+        "call": "initials('Maria  da Silva')",
+        "expected": "'MDS'"
+      },
+      {
+        "call": "initials('cher')",
+        "expected": "'C'"
+      }
+    ],
+    "hint": "`name.split()` gives you a list of words, even when there are extra spaces.",
+    "solution": "def initials(name):\n    return ''.join(word[0].upper() for word in name.split())\n"
+  },
+  {
+    "id": "palindrome",
+    "title": "Same both ways",
+    "topic": "Strings",
+    "level": 2,
+    "prompt": "Return `True` if `text` reads the same forwards and backwards. Ignore spaces, punctuation and capital letters.",
+    "starter": "def is_palindrome(text):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "is_palindrome('level')",
+        "expected": "True"
+      },
+      {
+        "call": "is_palindrome('Never odd or even')",
+        "expected": "True"
+      },
+      {
+        "call": "is_palindrome('No lemon, no melon!')",
+        "expected": "True"
+      },
+      {
+        "call": "is_palindrome('python')",
+        "expected": "False"
+      }
+    ],
+    "hint": "Keep only the characters where `.isalnum()` is True. Then compare with the reversed text, `[::-1]`.",
+    "solution": "def is_palindrome(text):\n    letters = [c for c in text.lower() if c.isalnum()]\n    return letters == letters[::-1]\n"
+  },
+  {
+    "id": "secret-shift",
+    "title": "Secret shift",
+    "topic": "Strings",
+    "level": 3,
+    "prompt": "Hide a message by moving each lowercase letter `n` places along the alphabet, going back to `a` after `z`. Leave everything else alone. A negative `n` moves backwards.",
+    "starter": "def shift(message, n):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "shift('abc', 1)",
+        "expected": "'bcd'"
+      },
+      {
+        "call": "shift('xyz', 3)",
+        "expected": "'abc'"
+      },
+      {
+        "call": "shift('meet at 9', 5)",
+        "expected": "'rjjy fy 9'"
+      },
+      {
+        "call": "shift('bcd', -1)",
+        "expected": "'abc'"
+      }
+    ],
+    "hint": "`ord('c') - ord('a')` is 2, and `chr` turns a number back into a letter. `% 26` handles going past z.",
+    "solution": "def shift(message, n):\n    result = ''\n    for c in message:\n        if 'a' <= c <= 'z':\n            c = chr((ord(c) - ord('a') + n) % 26 + ord('a'))\n        result += c\n    return result\n"
+  },
+  {
+    "id": "boat",
+    "title": "Room on the boat",
+    "topic": "Lists",
+    "level": 1,
+    "prompt": "A boat can carry up to `limit` kilos. Return `True` if everyone in the list `weights` can get on together.",
+    "starter": "def can_board(weights, limit):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "can_board([60, 72, 55], 200)",
+        "expected": "True"
+      },
+      {
+        "call": "can_board([60, 72, 68], 200)",
+        "expected": "True"
+      },
+      {
+        "call": "can_board([90, 85, 40], 200)",
+        "expected": "False"
+      },
+      {
+        "call": "can_board([], 10)",
+        "expected": "True"
+      }
+    ],
+    "hint": "`sum(weights)` adds up the whole list. An empty list adds up to 0.",
+    "solution": "def can_board(weights, limit):\n    return sum(weights) <= limit\n"
+  },
+  {
+    "id": "running-total",
+    "title": "Running total",
+    "topic": "Lists",
+    "level": 2,
+    "prompt": "Return a new list where each number is the total so far. `[5, 2, 1]` becomes `[5, 7, 8]`.",
+    "starter": "def running_total(numbers):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "running_total([5, 2, 1])",
+        "expected": "[5, 7, 8]"
+      },
+      {
+        "call": "running_total([10, -4, 4])",
+        "expected": "[10, 6, 10]"
+      },
+      {
+        "call": "running_total([])",
+        "expected": "[]"
+      }
+    ],
+    "hint": "Keep one variable for the total. In each turn of the loop, add to it and append it to your result.",
+    "solution": "def running_total(numbers):\n    total, result = 0, []\n    for n in numbers:\n        total += n\n        result.append(total)\n    return result\n"
+  },
+  {
+    "id": "runner-up",
+    "title": "Runner-up",
+    "topic": "Lists",
+    "level": 2,
+    "prompt": "Return the second-highest score. If several people share the top score, skip them all. Return `None` if there’s no second place.",
+    "starter": "def runner_up(scores):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "runner_up([40, 95, 70])",
+        "expected": "70"
+      },
+      {
+        "call": "runner_up([88, 88, 61])",
+        "expected": "61"
+      },
+      {
+        "call": "runner_up([7, 7])",
+        "expected": "None"
+      },
+      {
+        "call": "runner_up([])",
+        "expected": "None"
+      }
+    ],
+    "hint": "`set(scores)` removes repeats. Then `sorted(...)` puts them in order.",
+    "solution": "def runner_up(scores):\n    places = sorted(set(scores), reverse=True)\n    return places[1] if len(places) > 1 else None\n"
+  },
+  {
+    "id": "streak",
+    "title": "Longest streak",
+    "topic": "Lists",
+    "level": 3,
+    "prompt": "`days` is a list of `True` and `False`, one for each day you did or didn’t practice. Return the length of your longest streak of practice days.",
+    "starter": "def longest_streak(days):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "longest_streak([True, True, False, True])",
+        "expected": "2"
+      },
+      {
+        "call": "longest_streak([False, True, True, True])",
+        "expected": "3"
+      },
+      {
+        "call": "longest_streak([False, False])",
+        "expected": "0"
+      },
+      {
+        "call": "longest_streak([])",
+        "expected": "0"
+      }
+    ],
+    "hint": "Track two numbers: the current streak, which goes back to 0 on a missed day, and the best one so far.",
+    "solution": "def longest_streak(days):\n    best = current = 0\n    for practiced in days:\n        current = current + 1 if practiced else 0\n        best = max(best, current)\n    return best\n"
+  },
+  {
+    "id": "word-count",
+    "title": "Word count",
+    "topic": "Dictionaries",
+    "level": 1,
+    "prompt": "Return a dictionary that says how many times each word appears in `text`. Treat `The` and `the` as the same word.",
+    "starter": "def count_words(text):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "count_words('the cat the hat')",
+        "expected": "{'the': 2, 'cat': 1, 'hat': 1}"
+      },
+      {
+        "call": "count_words('Go go GO')",
+        "expected": "{'go': 3}"
+      },
+      {
+        "call": "count_words('')",
+        "expected": "{}"
+      }
+    ],
+    "hint": "`counts.get(word, 0)` gives you 0 the first time you see a word.",
+    "solution": "def count_words(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n"
+  },
+  {
+    "id": "shopping",
+    "title": "What’s missing?",
+    "topic": "Dictionaries",
+    "level": 2,
+    "prompt": "`pantry` and `recipe` are dictionaries of ingredients and amounts. Return a dictionary of what you still need to buy, with how much of each. Leave out anything you have enough of.",
+    "starter": "def shopping_list(pantry, recipe):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "shopping_list({'eggs': 1, 'milk': 2}, {'eggs': 3, 'milk': 1})",
+        "expected": "{'eggs': 2}"
+      },
+      {
+        "call": "shopping_list({}, {'flour': 500})",
+        "expected": "{'flour': 500}"
+      },
+      {
+        "call": "shopping_list({'rice': 4}, {'rice': 4})",
+        "expected": "{}"
+      }
+    ],
+    "hint": "Loop over `recipe.items()`. An ingredient might not be in the pantry at all, so look it up with `.get(item, 0)`.",
+    "solution": "def shopping_list(pantry, recipe):\n    needed = {}\n    for item, amount in recipe.items():\n        short = amount - pantry.get(item, 0)\n        if short > 0:\n            needed[item] = short\n    return needed\n"
+  },
+  {
+    "id": "teams",
+    "title": "Who’s on which team?",
+    "topic": "Dictionaries",
+    "level": 2,
+    "prompt": "`players` maps each name to a team. Return a dictionary that maps each team to a list of its players in alphabetical order.",
+    "starter": "def by_team(players):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "by_team({'Zoe': 'red', 'Ana': 'blue', 'Leo': 'red'})",
+        "expected": "{'red': ['Leo', 'Zoe'], 'blue': ['Ana']}"
+      },
+      {
+        "call": "by_team({'Kai': 'blue'})",
+        "expected": "{'blue': ['Kai']}"
+      },
+      {
+        "call": "by_team({})",
+        "expected": "{}"
+      }
+    ],
+    "hint": "If you go through `sorted(players)`, the names arrive in order. `teams.setdefault(team, [])` starts a list when it needs one.",
+    "solution": "def by_team(players):\n    teams = {}\n    for name in sorted(players):\n        teams.setdefault(players[name], []).append(name)\n    return teams\n"
+  },
+  {
+    "id": "anagrams",
+    "title": "Anagram families",
+    "topic": "Dictionaries",
+    "level": 3,
+    "prompt": "Anagrams use the same letters in a different order, like `tea` and `eat`. Group the `words` that are anagrams of each other. Keep the words and the groups in the order they first appear.",
+    "starter": "def group_anagrams(words):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "group_anagrams(['tea', 'dog', 'eat', 'god'])",
+        "expected": "[['tea', 'eat'], ['dog', 'god']]"
+      },
+      {
+        "call": "group_anagrams(['one', 'two'])",
+        "expected": "[['one'], ['two']]"
+      },
+      {
+        "call": "group_anagrams([])",
+        "expected": "[]"
+      }
+    ],
+    "hint": "Sort the letters of each word, and anagrams all turn into the same thing. That makes a good dictionary key.",
+    "solution": "def group_anagrams(words):\n    families = {}\n    for word in words:\n        families.setdefault(''.join(sorted(word)), []).append(word)\n    return list(families.values())\n"
+  },
+  {
+    "id": "countdown",
+    "title": "Countdown",
+    "topic": "Recursion",
+    "level": 1,
+    "prompt": "Return a list that counts down from `n` to 0. Try it with recursion: have the function call itself with a smaller number.",
+    "starter": "def countdown(n):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "countdown(3)",
+        "expected": "[3, 2, 1, 0]"
+      },
+      {
+        "call": "countdown(0)",
+        "expected": "[0]"
+      },
+      {
+        "call": "countdown(5)",
+        "expected": "[5, 4, 3, 2, 1, 0]"
+      }
+    ],
+    "hint": "Start with the case that needs no work: `countdown(0)` is `[0]`. Otherwise it’s `[n]` plus the rest of the countdown.",
+    "solution": "def countdown(n):\n    if n == 0:\n        return [0]\n    return [n] + countdown(n - 1)\n"
+  },
+  {
+    "id": "digit-sum",
+    "title": "Add up the digits",
+    "topic": "Recursion",
+    "level": 2,
+    "prompt": "Return the sum of the digits of `n`, a whole number that isn’t negative. `sum_digits(472)` is 4 + 7 + 2.",
+    "starter": "def sum_digits(n):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "sum_digits(472)",
+        "expected": "13"
+      },
+      {
+        "call": "sum_digits(9)",
+        "expected": "9"
+      },
+      {
+        "call": "sum_digits(1000)",
+        "expected": "1"
+      },
+      {
+        "call": "sum_digits(0)",
+        "expected": "0"
+      }
+    ],
+    "hint": "`n % 10` is the last digit, and `n // 10` is everything before it.",
+    "solution": "def sum_digits(n):\n    if n < 10:\n        return n\n    return n % 10 + sum_digits(n // 10)\n"
+  },
+  {
+    "id": "stairs",
+    "title": "Climb the stairs",
+    "topic": "Recursion",
+    "level": 3,
+    "prompt": "You can climb one or two stairs at a time. Return how many different ways there are to climb `stairs` stairs. There’s exactly one way to climb zero stairs: stay where you are.",
+    "starter": "def ways_to_climb(stairs):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "ways_to_climb(2)",
+        "expected": "2"
+      },
+      {
+        "call": "ways_to_climb(3)",
+        "expected": "3"
+      },
+      {
+        "call": "ways_to_climb(5)",
+        "expected": "8"
+      },
+      {
+        "call": "ways_to_climb(0)",
+        "expected": "1"
+      }
+    ],
+    "hint": "Your last move was either one stair or two. So the answer is the ways to reach the stair before, plus the ways to reach the one before that.",
+    "solution": "def ways_to_climb(stairs):\n    if stairs < 2:\n        return 1\n    return ways_to_climb(stairs - 1) + ways_to_climb(stairs - 2)\n"
+  },
+  {
+    "id": "boxes",
+    "title": "Boxes inside boxes",
+    "topic": "Recursion",
+    "level": 3,
+    "prompt": "A box is a list. It can hold numbers and more boxes, as deep as you like. Return one flat list of all the numbers in order.",
+    "starter": "def unpack(box):\n    # Write your code here\n    pass\n",
+    "tests": [
+      {
+        "call": "unpack([1, [2, 3], 4])",
+        "expected": "[1, 2, 3, 4]"
+      },
+      {
+        "call": "unpack([[[5]], [], [6, [7]]])",
+        "expected": "[5, 6, 7]"
+      },
+      {
+        "call": "unpack([])",
+        "expected": "[]"
+      }
+    ],
+    "hint": "Check each thing with `isinstance(item, list)`. If it’s a box, unpack it with the same function.",
+    "solution": "def unpack(box):\n    numbers = []\n    for item in box:\n        if isinstance(item, list):\n            numbers.extend(unpack(item))\n        else:\n            numbers.append(item)\n    return numbers\n"
+  }
+]
